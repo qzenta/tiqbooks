@@ -15,7 +15,8 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-04-28",
     readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1553532666-cd5430e9b53e?w=800&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 60%, #8b1a2e 100%)",
+    initial: "TX",
   },
   {
     id: 2,
@@ -27,7 +28,8 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-04-21",
     readTime: "10 min read",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 60%, #0a8a5c 100%)",
+    initial: "GR",
   },
   {
     id: 3,
@@ -39,7 +41,8 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-04-14",
     readTime: "7 min read",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 55%, #006B3F 100%)",
+    initial: "RG",
   },
   {
     id: 4,
@@ -51,7 +54,8 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-04-07",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #3d2800 0%, #7a5200 55%, #FCD116 100%)",
+    initial: "FP",
   },
   {
     id: 5,
@@ -63,7 +67,8 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-03-31",
     readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1554224311-beee415c15db?w=800&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 55%, #3d2800 100%)",
+    initial: "VA",
   },
   {
     id: 6,
@@ -75,7 +80,8 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-03-24",
     readTime: "9 min read",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #0f4c35 0%, #0f766e 55%, #0a4a6e 100%)",
+    initial: "PR",
   },
   {
     id: 7,
@@ -87,7 +93,8 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-03-17",
     readTime: "7 min read",
-    image: "https://images.unsplash.com/photo-1553532666-cd5430e9b53e?w=800&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #6b0f1a 0%, #8b1a2e 40%, #FCD116 100%)",
+    initial: "YE",
   },
   {
     id: 8,
@@ -99,7 +106,8 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-03-10",
     readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #0a0f2e 0%, #0f3460 55%, #0f766e 100%)",
+    initial: "QB",
   },
 ];
 
@@ -128,12 +136,12 @@ export default function ResourcesPage() {
       {/* Hero Section */}
       <section className="relative h-[400px] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center brightness-90"
+          className="absolute inset-0"
           style={{
-            backgroundImage: "url(https://images.unsplash.com/photo-1516534775068-bb57e39961c1?w=1920&q=80)",
+            background: "linear-gradient(135deg, #003d22 0%, #006B3F 40%, #CE1126 100%)",
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-900/70 to-navy-900/50" />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
         <div className="relative z-10 h-full flex items-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
@@ -236,13 +244,14 @@ export default function ResourcesPage() {
                 return (
                   <Link key={post.id} href={`/resources/${post.slug}`}>
                     <article className="group bg-white rounded-lg overflow-hidden hover:shadow-xl transition-shadow h-full flex flex-col cursor-pointer">
-                      <div className="relative h-48 overflow-hidden bg-gray-200">
-                        <img
-                          src={post.image}
-                          alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        />
-                        <div className="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                      <div
+                        className="relative h-48 overflow-hidden flex items-center justify-center group-hover:brightness-110 transition-all"
+                        style={{ background: post.bg }}
+                      >
+                        <div className="text-center text-white select-none">
+                          <div className="text-5xl font-black opacity-20 mb-1">{post.initial}</div>
+                        </div>
+                        <div className="absolute top-4 left-4 bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-semibold">
                           {post.category}
                         </div>
                       </div>

@@ -31,7 +31,8 @@ const caseStudies = [
     testimonial:
       "Tiqbooks transformed how we manage our finances. We now have real-time visibility into our business performance and never miss VAT deadlines.",
     client: "Kwesi Mensah, Managing Director",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #3d2800 0%, #6b4400 60%, #0f766e 100%)",
+    initial: "KI",
   },
   {
     id: 2,
@@ -56,7 +57,8 @@ const caseStudies = [
     testimonial:
       "The payroll system is a game-changer. Our HR team spends 5 hours/month instead of 20, and our employees trust the system completely.",
     client: "Ama Owusu, HR Manager",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #0a2e2a 0%, #0f766e 60%, #14b8a6 100%)",
+    initial: "TG",
   },
   {
     id: 3,
@@ -81,7 +83,8 @@ const caseStudies = [
     testimonial:
       "The financial insights from Tiqbooks revealed that we were burning money in areas we didn't even realize. This data-driven approach has transformed our decision-making.",
     client: "David Asante, General Manager",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 60%, #0f766e 100%)",
+    initial: "AM",
   },
   {
     id: 4,
@@ -106,7 +109,8 @@ const caseStudies = [
     testimonial:
       "Navigating RGD requirements was daunting, but Tiqbooks handled it seamlessly. We're now confident our company is fully compliant with all statutory requirements.",
     client: "Abena Boateng, Managing Partner",
-    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #0a0f2e 0%, #1a3a6b 60%, #0f3460 100%)",
+    initial: "AL",
   },
   {
     id: 5,
@@ -131,7 +135,8 @@ const caseStudies = [
     testimonial:
       "The combination of better collections systems and cashflow forecasting has completely transformed our financial position. We now manage growth confidently.",
     client: "Richard Takyi, Finance Director",
-    image: "https://images.unsplash.com/photo-1552664224-7b0f9fcf91e6?w=600&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #003d22 0%, #0f766e 60%, #14b8a6 100%)",
+    initial: "HC",
   },
   {
     id: 6,
@@ -156,7 +161,8 @@ const caseStudies = [
     testimonial:
       "We were leaving money on the table with VAT recovery and not optimizing our tax position. Tiqbooks' expertise in export accounting has directly improved our bottom line.",
     client: "Yaw Mensah, Finance Manager",
-    image: "https://images.unsplash.com/photo-1559207153-4986900cf6fb?w=600&h=400&fit=crop",
+    bg: "linear-gradient(135deg, #3d2800 0%, #FCD116 60%, #006B3F 100%)",
+    initial: "GL",
   },
 ];
 
@@ -166,12 +172,12 @@ export default function PortfolioPage() {
       {/* Hero Section */}
       <section className="relative h-[400px] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center brightness-90"
+          className="absolute inset-0"
           style={{
-            backgroundImage: "url(https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&q=80)",
+            background: "linear-gradient(135deg, #003d22 0%, #006B3F 50%, #0f4c35 100%)",
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-900/70 to-navy-900/50" />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
         <div className="relative z-10 h-full flex items-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
@@ -289,14 +295,17 @@ export default function PortfolioPage() {
                   </div>
                 </div>
 
-                {/* Image on right for even, left for odd */}
+                {/* Visual on right for even, left for odd */}
                 <div className={idx % 2 === 1 ? "md:order-1" : ""}>
-                  <div className="bg-gray-200 rounded-lg overflow-hidden h-96">
-                    <img
-                      src={caseStudy.image}
-                      alt={caseStudy.title}
-                      className="w-full h-full object-cover"
-                    />
+                  <div
+                    className="rounded-lg overflow-hidden h-96 flex items-center justify-center"
+                    style={{ background: caseStudy.bg }}
+                  >
+                    <div className="text-center text-white">
+                      <div className="text-8xl font-black mb-4 opacity-30">{caseStudy.initial}</div>
+                      <div className="text-xl font-semibold opacity-80">{caseStudy.title}</div>
+                      <div className="text-sm opacity-60 mt-1">{caseStudy.industry}</div>
+                    </div>
                   </div>
                 </div>
               </div>

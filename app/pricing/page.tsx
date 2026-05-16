@@ -105,12 +105,12 @@ export default function PricingPage() {
       {/* Hero Section */}
       <section className="relative h-[400px] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center brightness-90"
+          className="absolute inset-0"
           style={{
-            backgroundImage: "url(https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&q=80)",
+            background: "linear-gradient(135deg, #0f4c35 0%, #0f766e 55%, #0a4a6e 100%)",
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-900/70 to-navy-900/50" />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
         <div className="relative z-10 h-full flex items-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -124,16 +123,17 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Left Column - Contact Details with Image */}
             <div>
-              {/* Professional Image */}
-              <div className="mb-8 rounded-lg overflow-hidden shadow-lg bg-gray-100">
-                <div className="relative w-full h-64">
-                  <Image
-                    src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80"
-                    alt="Modern Accra office - Tiqbooks professional team"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
+              {/* Office Visual */}
+              <div className="mb-8 rounded-lg overflow-hidden shadow-lg">
+                <div
+                  className="w-full h-64 flex items-center justify-center"
+                  style={{ background: "linear-gradient(135deg, #003d22 0%, #006B3F 55%, #FCD116 100%)" }}
+                >
+                  <div className="text-center text-white">
+                    <div className="text-5xl font-black opacity-30 mb-2">TQ</div>
+                    <div className="text-lg font-semibold opacity-80">Tiqbooks Ghana</div>
+                    <div className="text-sm opacity-60 mt-1">Accra · Kumasi · Takoradi</div>
+                  </div>
                 </div>
               </div>
               <h2 className="text-3xl font-bold text-navy-900 mb-6">

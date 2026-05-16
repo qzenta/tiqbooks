@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabaseServer } from '@/lib/supabase-server'
 import { removeContactFromBrevoList, BREVO_LISTS } from '@/lib/brevo-contacts'
 
-const HTML = (title: string, heading: string, body: string, color: string) => `
+const html = (title: string, heading: string, body: string, color: string) => `
 <!DOCTYPE html>
 <html>
   <head>
@@ -30,18 +29,10 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    // Remove from Brevo newsletter list
     await removeContactFromBrevoList(email, BREVO_LISTS.NEWSLETTER())
 
-    // Update Supabase CRM record
-    await supabaseServer
-      .from('leads')
-      .update({ newsletter_subscribed: false, unsubscribed_at: new Date().toISOString() })
-      .eq('email', email)
-      .eq('form_type', 'newsletter')
-
     return new NextResponse(
-      HTML(
+      html(
         'Unsubscribed',
         '✓ Unsubscribed',
         `<p>You have been successfully unsubscribed from the Tiqbooks newsletter.</p>
@@ -53,7 +44,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('Unsubscribe error:', error)
     return new NextResponse(
-      HTML(
+      html(
         'Error',
         'Something went wrong',
         `<p>Please try again or contact us at <a href="mailto:info@tiqbooks.com" style="color:#0f766e;">info@tiqbooks.com</a></p>`,

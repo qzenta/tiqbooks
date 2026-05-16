@@ -11,7 +11,8 @@ interface BlogPost {
   author: string;
   date: string;
   readTime: string;
-  image: string;
+  bg: string;
+  initial: string;
   content: string;
 }
 
@@ -25,7 +26,8 @@ const blogPosts: { [key: string]: BlogPost } = {
     author: "Nerkke Korsah",
     date: "2026-04-28",
     readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1553532666-cd5430e9b53e?w=1200&q=80",
+    bg: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 60%, #8b1a2e 100%)",
+    initial: "TX",
     content: `Ghana's tax landscape continues to evolve in 2026, bringing new requirements and opportunities for SMEs. Here are the key updates you need to know.
 
 ## VAT Rate Adjustments
@@ -67,7 +69,8 @@ Staying ahead of these changes ensures compliance and can unlock new tax savings
     author: "Nerkke Korsah",
     date: "2026-04-21",
     readTime: "10 min read",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80",
+    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 60%, #0a8a5c 100%)",
+    initial: "GR",
     content: `Non-compliance with GRA requirements can result in significant penalties and business disruption. Here's a comprehensive guide to staying GRA-compliant.
 
 ## Types of Tax Returns
@@ -133,7 +136,8 @@ Non-filing: ₵500-₵5,000 depending on business type
     author: "Nerkke Korsah",
     date: "2026-04-14",
     readTime: "7 min read",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80",
+    bg: "linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 55%, #006B3F 100%)",
+    initial: "RG",
     content: `Annual returns are a statutory requirement under the Companies Act 992. Missing deadlines can result in penalties and director sanctions.
 
 ## Who Must File?
@@ -186,7 +190,8 @@ Submit to Registrar General's Department (Accra) or through a registered agent.
     author: "Nerkke Korsah",
     date: "2026-04-07",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80",
+    bg: "linear-gradient(135deg, #3d2800 0%, #7a5200 55%, #FCD116 100%)",
+    initial: "FP",
     content: `SMEs are the backbone of Ghana's economy, but many struggle with financial management. Here are 5 practices that make a real difference.
 
 ## 1. Separate Business and Personal Finances
@@ -248,7 +253,8 @@ Submit to Registrar General's Department (Accra) or through a registered agent.
     author: "Nerkke Korsah",
     date: "2026-03-31",
     readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1554224311-beee415c15db?w=1200&q=80",
+    bg: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 55%, #3d2800 100%)",
+    initial: "VA",
     content: `VAT (Value Added Tax) is one of Ghana's most important taxes. Understanding when and how to register ensures compliance.
 
 ## What is VAT?
@@ -305,7 +311,8 @@ VAT Payable = Output Tax - Input Tax`,
     author: "Nerkke Korsah",
     date: "2026-03-24",
     readTime: "9 min read",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80",
+    bg: "linear-gradient(135deg, #0f4c35 0%, #0f766e 55%, #0a4a6e 100%)",
+    initial: "PR",
     content: `Payroll compliance is complex but critical. Get it wrong and you face GRA penalties and SSNIT issues.
 
 ## Key Payroll Components
@@ -363,7 +370,8 @@ PAYE and SSNIT due by 10th of following month.
     author: "Nerkke Korsah",
     date: "2026-03-17",
     readTime: "7 min read",
-    image: "https://images.unsplash.com/photo-1553532666-cd5430e9b53e?w=1200&q=80",
+    bg: "linear-gradient(135deg, #6b0f1a 0%, #8b1a2e 40%, #FCD116 100%)",
+    initial: "YE",
     content: `The last quarter of your financial year is the perfect time to strategically reduce your tax liability.
 
 ## Timing Strategies
@@ -424,7 +432,8 @@ Identify uncollectible debts and claim provisions for them.
     author: "Nerkke Korsah",
     date: "2026-03-10",
     readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80",
+    bg: "linear-gradient(135deg, #0a0f2e 0%, #0f3460 55%, #0f766e 100%)",
+    initial: "QB",
     content: `Choosing the right accounting software is critical. QuickBooks and Sage are the most popular in Ghana.
 
 ## QuickBooks Overview
@@ -531,12 +540,11 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
     <main className="pt-16">
       {/* Hero */}
       <section className="relative h-80 overflow-hidden">
-        <img
-          src={post.image}
-          alt={post.title}
-          className="w-full h-full object-cover brightness-75"
+        <div
+          className="absolute inset-0"
+          style={{ background: post.bg }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 to-black/20" />
         <div className="absolute bottom-0 left-0 right-0 p-8">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-4">

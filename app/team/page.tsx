@@ -69,12 +69,12 @@ export default function TeamPage() {
       {/* Hero Section */}
       <section className="relative h-[400px] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center brightness-75"
+          className="absolute inset-0"
           style={{
-            backgroundImage: "url(https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&q=80)",
+            background: "linear-gradient(135deg, #0a0f2e 0%, #0f3460 55%, #003d22 100%)",
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-900/70 to-navy-900/50" />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
         <div className="relative z-10 h-full flex items-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">

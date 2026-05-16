@@ -2,7 +2,6 @@
 
 import { sendEmail, quoteRequestTemplate, quoteConfirmationTemplate } from "@/lib/email";
 import { verifyRecaptcha } from "@/lib/recaptcha";
-import { saveLead } from "@/app/actions/leads";
 import { syncContactToBrevo, BREVO_LISTS } from "@/lib/brevo-contacts";
 
 export interface QuoteRequestData {
@@ -45,15 +44,7 @@ export async function submitQuoteRequest(data: QuoteRequestData) {
       html: quoteConfirmationTemplate(data.name),
     });
 
-    // Save to Supabase and add to Brevo quotes list (automation handles the 48h follow-up)
     try {
-      await saveLead({
-        name: data.name,
-        email: data.email,
-        form_type: "quote",
-        message: `Company: ${data.company}\nBudget: ${data.budget}\nTimeline: ${data.timeline}`,
-        services_interested: data.services,
-      });
       await syncContactToBrevo(
         data.name,
         data.email,

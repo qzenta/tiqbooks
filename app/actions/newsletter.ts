@@ -2,7 +2,6 @@
 
 import { sendEmail, newsletterWelcomeTemplate } from "@/lib/email";
 import { verifyRecaptcha } from "@/lib/recaptcha";
-import { saveLead } from "@/app/actions/leads";
 import { syncContactToBrevo, BREVO_LISTS } from "@/lib/brevo-contacts";
 
 export interface NewsletterSignupData {
@@ -13,36 +12,20 @@ export interface NewsletterSignupData {
 
 export async function subscribeToNewsletter(data: NewsletterSignupData) {
   try {
-    // Validate input
-    if (!data.email) {
-      return {
-        success: false,
-        error: "Email address is required",
-      };
-    }
+    if (!data.email) return { success: false, error: "Email address is required" };
 
-    // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(data.email)) {
-      return {
-        success: false,
-        error: "Please enter a valid email address",
-      };
+      return { success: false, error: "Please enter a valid email address" };
     }
 
-    // Validate reCAPTCHA
     const isValidCaptcha = await verifyRecaptcha(data.recaptchaToken);
     if (!isValidCaptcha) {
-      return {
-        success: false,
-        error: "reCAPTCHA verification failed. Please try again.",
-      };
+      return { success: false, error: "reCAPTCHA verification failed. Please try again." };
     }
 
-    // Extract name from email if not provided
     const subscriberName = data.name || data.email.split("@")[0];
 
-    // Send welcome email to subscriber
     const welcomeEmail = await sendEmail({
       to: data.email,
       subject: "Welcome to Tiqbooks Newsletter",
@@ -50,34 +33,17 @@ export async function subscribeToNewsletter(data: NewsletterSignupData) {
     });
 
     if (!welcomeEmail.success) {
-      console.error("Failed to send welcome email:", welcomeEmail.error);
-      return {
-        success: false,
-        error: "Failed to subscribe. Please try again.",
-      };
+      return { success: false, error: "Failed to subscribe. Please try again." };
     }
 
-    // Save lead to database and add to Brevo newsletter list
-    try {
-      await saveLead({
-        name: subscriberName,
-        email: data.email,
-        form_type: "newsletter",
-      });
-      await syncContactToBrevo(subscriberName, data.email, { FORM_TYPE: "newsletter" }, [BREVO_LISTS.NEWSLETTER()]);
-    } catch (err) {
-      console.error("Failed to save newsletter lead:", err);
-    }
+    await syncContactToBrevo(subscriberName, data.email, { FORM_TYPE: "newsletter" }, [BREVO_LISTS.NEWSLETTER()]);
 
     return {
       success: true,
-      message: "Thank you for subscribing! Check your email for a welcome message and exclusive content.",
+      message: "Thank you for subscribing! Check your email for a welcome message.",
     };
   } catch (error) {
     console.error("Newsletter signup error:", error);
-    return {
-      success: false,
-      error: "An unexpected error occurred. Please try again.",
-    };
+    return { success: false, error: "An unexpected error occurred. Please try again." };
   }
 }

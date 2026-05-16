@@ -19,10 +19,9 @@ const slides = [
     title: "Precision Bookkeeping & Payroll",
     subtitle: "QuickBooks & Sage Expertise",
     description: "Expert bookkeeping and payroll management services powered by QuickBooks and Sage. Accurate financial records for Ghanaian businesses.",
-    backgroundImage: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&q=80",
+    gradient: "linear-gradient(135deg, #003d22 0%, #006B3F 55%, #0a8a5c 100%)",
     alignment: "left",
-    overlay: "bg-gradient-to-r from-navy-900/50 to-transparent",
-    brightness: "brightness-75",
+    overlay: "bg-gradient-to-r from-black/40 to-transparent",
     hasDarkBackground: true,
   },
   {
@@ -30,10 +29,9 @@ const slides = [
     title: "Draftworx Financials & IFRS Compliance",
     subtitle: "Professional Financial Reporting",
     description: "IFRS-compliant financial statements and comprehensive reporting using Draftworx. Trusted by leading businesses in Ghana.",
-    backgroundImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80",
+    gradient: "linear-gradient(135deg, #0a0f2e 0%, #0f3460 50%, #0f766e 100%)",
     alignment: "right",
-    overlay: "bg-gradient-to-l from-navy-900/50 to-transparent",
-    brightness: "brightness-75",
+    overlay: "bg-gradient-to-l from-black/40 to-transparent",
     hasDarkBackground: true,
   },
   {
@@ -41,10 +39,9 @@ const slides = [
     title: "RGD Secretarial & GRA Tax Advisory",
     subtitle: "Complete Compliance Solutions",
     description: "Complete RGD compliance and GRA tax advisory services. Act 992 compliance, Annual Returns, and tax filing expertise.",
-    backgroundImage: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1920&q=80",
+    gradient: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 55%, #8b1a2e 100%)",
     alignment: "center",
-    overlay: "bg-navy-900/50",
-    brightness: "brightness-75",
+    overlay: "bg-black/30",
     hasDarkBackground: true,
   },
 ];
@@ -106,10 +103,8 @@ export default function HeroSlider() {
           {slides.map((slide, index) => (
             <CarouselItem key={slide.id} className="h-full">
               <div
-                className={`relative h-full w-full bg-cover bg-center bg-no-repeat object-cover ${slide.brightness || "brightness-100"}`}
-                style={{
-                  backgroundImage: `url(${slide.backgroundImage})`,
-                }}
+                className="relative h-full w-full"
+                style={{ background: slide.gradient }}
               >
                 {/* Full Slide Overlay */}
                 <div className={`absolute inset-0 ${slide.overlay}`} />
