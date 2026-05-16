@@ -3,6 +3,7 @@
 import { supabaseServer } from '@/lib/supabase-server'
 import { sendEmail, weeklyDigestTemplate } from '@/lib/email'
 import { scoreLeads, getSegmentTip } from '@/lib/lead-scoring'
+import { type Lead as ScoringLead } from '@/app/actions/leads'
 import { getRelevantBlogPosts, getFeaturedBlogPosts } from '@/lib/blog'
 
 export interface Lead {
@@ -45,7 +46,7 @@ export async function sendWeeklyNewsletter() {
         // Determine segment - use stored segment or calculate it
         let segment: 'premium' | 'standard' | 'basic' = subscriber.segment || 'basic'
         if (!subscriber.segment) {
-          const scored = scoreLeads(subscriber)
+          const scored = scoreLeads(subscriber as unknown as ScoringLead)
           segment = scored.segment
         }
 
