@@ -1,7 +1,3 @@
-import { Resend } from "resend";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export interface EmailParams {
   to: string;
   subject: string;
@@ -10,18 +6,36 @@ export interface EmailParams {
 
 export async function sendEmail({ to, subject, html }: EmailParams) {
   try {
-    const data = await resend.emails.send({
-      from: "info@tiqbooks.com",
-      to,
-      subject,
-      html,
+    const apiKey = process.env.BREVO_API_KEY;
+    if (!apiKey) throw new Error("BREVO_API_KEY is not set");
+
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "api-key": apiKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: "TiqBooks", email: "info@tiqbooks.com" },
+        to: [{ email: to }],
+        subject,
+        htmlContent: html,
+      }),
     });
+
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`Brevo API error [${res.status}]: ${text}`);
+    }
+
+    const data = await res.json();
     return { success: true, data };
   } catch (error) {
     console.error("Email send failed:", error);
     return { success: false, error };
   }
 }
+
 
 // Email Templates
 export function contactFormTemplate(

@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseServer } from '@/lib/supabase-server'
-import { courseEmailTemplate } from '@/lib/email'
-import { Resend } from 'resend'
-
-const resend = new Resend(process.env.RESEND_API_KEY)
+import { courseEmailTemplate, sendEmail } from '@/lib/email'
 
 export async function GET(request: NextRequest) {
   // Verify cron secret
@@ -102,18 +99,14 @@ export async function GET(request: NextRequest) {
           totalEmails
         )
 
-        const { error: sendError } = await resend.emails.send({
-          from: process.env.RESEND_FROM_EMAIL || 'noreply@tiqbooks.com',
+        const sendResult = await sendEmail({
           to: leadEmail,
           subject: nextEmail.subject,
           html: emailHtml,
-          replyTo: 'nerkke@gmail.com',
         })
 
-        if (sendError) {
-          errors.push(
-            `Failed to send email to ${leadEmail}: ${sendError.message}`
-          )
+        if (!sendResult.success) {
+          errors.push(`Failed to send email to ${leadEmail}`)
           continue
         }
 
