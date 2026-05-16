@@ -1,5 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { unsubscribeFromNewsletter } from '@/app/actions/newsletters'
+import { supabaseServer } from '@/lib/supabase-server'
+import { removeContactFromBrevoList, BREVO_LISTS } from '@/lib/brevo-contacts'
+
+const HTML = (title: string, heading: string, body: string, color: string) => `
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>${title}</title>
+    <style>
+      body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f5f5f5; }
+      .container { background: white; padding: 40px; border-radius: 8px; max-width: 500px; margin: 0 auto; }
+      h1 { color: ${color}; }
+      p { color: #666; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>${heading}</h1>
+      ${body}
+    </div>
+  </body>
+</html>`
 
 export async function GET(request: NextRequest) {
   const email = request.nextUrl.searchParams.get('email')
@@ -9,65 +30,36 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const result = await unsubscribeFromNewsletter(email)
+    // Remove from Brevo newsletter list
+    await removeContactFromBrevoList(email, BREVO_LISTS.NEWSLETTER())
 
-    if (!result.success) {
-      return NextResponse.json({ error: result.error }, { status: 400 })
-    }
+    // Update Supabase CRM record
+    await supabaseServer
+      .from('leads')
+      .update({ newsletter_subscribed: false, unsubscribed_at: new Date().toISOString() })
+      .eq('email', email)
+      .eq('form_type', 'newsletter')
 
-    // Return a simple HTML page confirming unsubscribe
     return new NextResponse(
-      `
-        <!DOCTYPE html>
-        <html>
-          <head>
-            <title>Unsubscribed</title>
-            <style>
-              body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f5f5f5; }
-              .container { background: white; padding: 40px; border-radius: 8px; max-width: 500px; margin: 0 auto; }
-              h1 { color: #0f766e; }
-              p { color: #666; line-height: 1.6; }
-            </style>
-          </head>
-          <body>
-            <div class="container">
-              <h1>✓ Unsubscribed</h1>
-              <p>You have been successfully unsubscribed from the Tiqbooks newsletter.</p>
-              <p>We're sorry to see you go! If you change your mind, you can always subscribe again on our <a href="https://tiqbooks.com" style="color: #0f766e;">website</a>.</p>
-            </div>
-          </body>
-        </html>
-      `,
-      {
-        headers: { 'Content-Type': 'text/html' },
-      }
+      HTML(
+        'Unsubscribed',
+        '✓ Unsubscribed',
+        `<p>You have been successfully unsubscribed from the Tiqbooks newsletter.</p>
+         <p>If you change your mind, you can always <a href="https://tiqbooks.com" style="color:#0f766e;">subscribe again</a>.</p>`,
+        '#0f766e'
+      ),
+      { headers: { 'Content-Type': 'text/html' } }
     )
   } catch (error) {
     console.error('Unsubscribe error:', error)
     return new NextResponse(
-      `
-        <!DOCTYPE html>
-        <html>
-          <head>
-            <title>Error</title>
-            <style>
-              body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f5f5f5; }
-              .container { background: white; padding: 40px; border-radius: 8px; max-width: 500px; margin: 0 auto; }
-              h1 { color: #d32f2f; }
-            </style>
-          </head>
-          <body>
-            <div class="container">
-              <h1>Error</h1>
-              <p>Something went wrong. Please try again or contact us at info@tiqbooks.com</p>
-            </div>
-          </body>
-        </html>
-      `,
-      {
-        status: 500,
-        headers: { 'Content-Type': 'text/html' },
-      }
+      HTML(
+        'Error',
+        'Something went wrong',
+        `<p>Please try again or contact us at <a href="mailto:info@tiqbooks.com" style="color:#0f766e;">info@tiqbooks.com</a></p>`,
+        '#d32f2f'
+      ),
+      { status: 500, headers: { 'Content-Type': 'text/html' } }
     )
   }
 }

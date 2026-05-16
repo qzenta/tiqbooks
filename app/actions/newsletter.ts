@@ -3,6 +3,7 @@
 import { sendEmail, newsletterWelcomeTemplate } from "@/lib/email";
 import { verifyRecaptcha } from "@/lib/recaptcha";
 import { saveLead } from "@/app/actions/leads";
+import { syncContactToBrevo, BREVO_LISTS } from "@/lib/brevo-contacts";
 
 export interface NewsletterSignupData {
   email: string;
@@ -56,16 +57,16 @@ export async function subscribeToNewsletter(data: NewsletterSignupData) {
       };
     }
 
-    // Save lead to database
+    // Save lead to database and add to Brevo newsletter list
     try {
       await saveLead({
         name: subscriberName,
         email: data.email,
         form_type: "newsletter",
       });
+      await syncContactToBrevo(subscriberName, data.email, { FORM_TYPE: "newsletter" }, [BREVO_LISTS.NEWSLETTER()]);
     } catch (err) {
       console.error("Failed to save newsletter lead:", err);
-      // Don't fail the subscription, just log the error
     }
 
     return {

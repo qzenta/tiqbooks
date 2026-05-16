@@ -3,6 +3,7 @@
 import { sendEmail, contactFormTemplate, contactConfirmationTemplate } from "@/lib/email";
 import { verifyRecaptcha } from "@/lib/recaptcha";
 import { saveLead } from "@/app/actions/leads";
+import { syncContactToBrevo, BREVO_LISTS } from "@/lib/brevo-contacts";
 
 export interface ContactFormData {
   name: string;
@@ -58,7 +59,7 @@ export async function submitContactForm(data: ContactFormData) {
       // Still return success since admin email was sent
     }
 
-    // Save lead to database
+    // Save lead to database and sync to Brevo
     try {
       await saveLead({
         name: data.name,
@@ -66,9 +67,9 @@ export async function submitContactForm(data: ContactFormData) {
         form_type: "contact",
         message: `${data.subject}\n\n${data.message}`,
       });
+      await syncContactToBrevo(data.name, data.email, { FORM_TYPE: "contact" }, [BREVO_LISTS.CONTACTS()]);
     } catch (err) {
       console.error("Failed to save contact lead:", err);
-      // Don't fail the submission, just log the error
     }
 
     return {

@@ -4,6 +4,7 @@ import { sendEmail, leadMagnetDownloadTemplate } from '@/lib/email'
 import { saveLead } from '@/app/actions/leads'
 import { recordLeadMagnetDownload, getLeadMagnetBySlug } from '@/app/actions/lead-magnets'
 import { supabaseServer } from '@/lib/supabase-server'
+import { syncContactToBrevo, BREVO_LISTS } from '@/lib/brevo-contacts'
 
 export interface DownloadRequestData {
   email: string
@@ -114,12 +115,12 @@ export async function requestLeadMagnetDownload(data: DownloadRequestData) {
       }
     }
 
-    // Record the download
+    // Record the download and sync to Brevo
     try {
       await recordLeadMagnetDownload(leadId, magnet.id)
+      await syncContactToBrevo(subscriberName, data.email, { FORM_TYPE: 'lead-magnet' }, [BREVO_LISTS.MAGNETS()])
     } catch (err) {
       console.error('Failed to record download:', err)
-      // Don't fail - download email should still go out
     }
 
     // Send download confirmation email with file links
