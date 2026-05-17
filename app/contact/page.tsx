@@ -104,21 +104,31 @@ export default function ContactPage() {
 
   return (
     <main className="pt-16">
-      {/* Hero Section */}
-      <section className="bg-white py-20 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-navy-900 mb-6">
-            Get in Touch
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ready to streamline your financial operations? Contact us for a personalized
-            quote in Ghanaian Cedis (GHS ₵).
-          </p>
+      {/* Hero Banner */}
+      <section className="relative h-72 md:h-96 overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: "url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,45,20,0.75)" }} />
+        <div className="relative z-10 h-full flex items-center justify-center text-center px-4">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ textShadow: "2px 2px 8px rgba(0,0,0,0.5)" }}>
+              Get in Touch
+            </h1>
+            <p className="text-xl text-white/90 max-w-2xl mx-auto">
+              Ready to streamline your financial operations? Contact us for a personalised quote in Ghanaian Cedis (GHS ₵).
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Left Column - Contact Details with Image */}

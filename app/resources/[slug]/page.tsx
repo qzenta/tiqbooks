@@ -11,7 +11,7 @@ interface BlogPost {
   author: string;
   date: string;
   readTime: string;
-  bg: string;
+  imageUrl: string;
   initial: string;
   content: string;
 }
@@ -27,7 +27,7 @@ const blogPosts: { [key: string]: BlogPost } = {
     author: "Nerkke Korsah",
     date: "2026-05-17",
     readTime: "7 min read",
-    bg: "linear-gradient(135deg, #006B3F 0%, #003d22 50%, #FCD116 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1920&q=80",
     initial: "IMF",
     content: `Ghana has done it. After three gruelling years under the International Monetary Fund's Extended Credit Facility (ECF) programme, the country has successfully completed its obligations and formally exited — a milestone that carries enormous significance for the nation's economy, its businesses, and every hardworking Ghanaian entrepreneur.
 
@@ -99,7 +99,7 @@ At TiqBooks, we believe that every Ghanaian business deserves the accounting sup
     author: "Nerkke Korsah",
     date: "2026-05-17",
     readTime: "9 min read",
-    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 40%, #0a8a5c 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1920&q=80",
     initial: "SME",
     content: `Ghana ranks among Africa's most resilient economies, with a young population full of entrepreneurial energy. Yet anyone who has tried to set up a legitimate business here will tell you the same thing: the process is harder than it needs to be. High compliance costs, fragmented regulations, and the scarcity of affordable professional accounting support have long been barriers that keep promising ventures informal or, worse, shut them down entirely.
 
@@ -173,7 +173,7 @@ We serve clients across all 16 regions of Ghana remotely, using cloud-based tool
 
 ### 3. Ghana-Specific Expertise
 
-Our team is trained on GRA regulations, SSNIT requirements, RGD obligations, and ICAG standards. We are not adapting a generic African accounting service — we are built specifically for the Ghanaian tax environment, with current knowledge of PAYE thresholds, VAT rules, and corporate compliance deadlines.
+Our team is trained on GRA regulations, SSNIT requirements, RGD obligations, and Ghana-specific accounting standards. We are not adapting a generic African accounting service — we are built specifically for the Ghanaian tax environment, with current knowledge of PAYE thresholds, VAT rules, and corporate compliance deadlines.
 
 ### 4. QuickBooks, Sage & Draftworx Integration
 
@@ -204,7 +204,7 @@ Get in touch today and let us take the financial complexity off your plate — s
     author: "Nerkke Korsah",
     date: "2026-04-28",
     readTime: "8 min read",
-    bg: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 60%, #8b1a2e 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1920&q=80",
     initial: "TX",
     content: `Ghana's tax landscape continues to evolve in 2026, bringing new requirements and opportunities for SMEs. Here are the key updates you need to know.
 
@@ -247,7 +247,7 @@ Staying ahead of these changes ensures compliance and can unlock new tax savings
     author: "Nerkke Korsah",
     date: "2026-04-21",
     readTime: "10 min read",
-    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 60%, #0a8a5c 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80",
     initial: "GR",
     content: `Non-compliance with GRA requirements can result in significant penalties and business disruption. Here's a comprehensive guide to staying GRA-compliant.
 
@@ -314,7 +314,7 @@ Non-filing: ₵500-₵5,000 depending on business type
     author: "Nerkke Korsah",
     date: "2026-04-14",
     readTime: "7 min read",
-    bg: "linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 55%, #006B3F 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1568992688065-536aad8a12f6?auto=format&fit=crop&w=1920&q=80",
     initial: "RG",
     content: `Annual returns are a statutory requirement under the Companies Act 992. Missing deadlines can result in penalties and director sanctions.
 
@@ -368,7 +368,7 @@ Submit to Registrar General's Department (Accra) or through a registered agent.
     author: "Nerkke Korsah",
     date: "2026-04-07",
     readTime: "6 min read",
-    bg: "linear-gradient(135deg, #3d2800 0%, #7a5200 55%, #FCD116 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1920&q=80",
     initial: "FP",
     content: `SMEs are the backbone of Ghana's economy, but many struggle with financial management. Here are 5 practices that make a real difference.
 
@@ -431,7 +431,7 @@ Submit to Registrar General's Department (Accra) or through a registered agent.
     author: "Nerkke Korsah",
     date: "2026-03-31",
     readTime: "8 min read",
-    bg: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 55%, #3d2800 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1920&q=80",
     initial: "VA",
     content: `VAT (Value Added Tax) is one of Ghana's most important taxes. Understanding when and how to register ensures compliance.
 
@@ -489,7 +489,7 @@ VAT Payable = Output Tax - Input Tax`,
     author: "Nerkke Korsah",
     date: "2026-03-24",
     readTime: "9 min read",
-    bg: "linear-gradient(135deg, #0f4c35 0%, #0f766e 55%, #0a4a6e 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80",
     initial: "PR",
     content: `Payroll compliance is complex but critical. Get it wrong and you face GRA penalties and SSNIT issues.
 
@@ -548,7 +548,7 @@ PAYE and SSNIT due by 10th of following month.
     author: "Nerkke Korsah",
     date: "2026-03-17",
     readTime: "7 min read",
-    bg: "linear-gradient(135deg, #6b0f1a 0%, #8b1a2e 40%, #FCD116 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1560472355-536de3962603?auto=format&fit=crop&w=1920&q=80",
     initial: "YE",
     content: `The last quarter of your financial year is the perfect time to strategically reduce your tax liability.
 
@@ -610,7 +610,7 @@ Identify uncollectible debts and claim provisions for them.
     author: "Nerkke Korsah",
     date: "2026-03-10",
     readTime: "8 min read",
-    bg: "linear-gradient(135deg, #0a0f2e 0%, #0f3460 55%, #0f766e 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=80",
     initial: "QB",
     content: `Choosing the right accounting software is critical. QuickBooks and Sage are the most popular in Ghana.
 
@@ -717,12 +717,16 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
   return (
     <main className="pt-16">
       {/* Hero */}
-      <section className="relative h-80 overflow-hidden">
+      <section className="relative h-80 md:h-96 overflow-hidden">
         <div
           className="absolute inset-0"
-          style={{ background: post.bg }}
+          style={{
+            backgroundImage: `url(${post.imageUrl})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 to-black/20" />
+        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,35,15,0.75)" }} />
         <div className="absolute bottom-0 left-0 right-0 p-8">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-4">

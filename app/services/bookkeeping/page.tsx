@@ -72,8 +72,8 @@ export default function BookkeepingPage() {
               </p>
               <p className="text-lg text-gray-600 mb-6">
                 We use industry-leading software like QuickBooks and Sage to ensure accuracy, efficiency,
-                and real-time visibility into your finances. Our services are compliant with ICAG standards
-                and Ghanaian tax requirements.
+                and real-time visibility into your finances. Our services follow IFRS guidelines
+                and all applicable Ghanaian tax requirements.
               </p>
               <div className="space-y-3">
                 <div className="flex items-start space-x-3">

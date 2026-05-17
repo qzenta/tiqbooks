@@ -80,9 +80,9 @@ export default function TermsPage() {
             <div>
               <h2 className="text-3xl font-bold text-navy-900 mb-4">5. Professional Standards</h2>
               <p>
-                Tiqbooks operates in compliance with ICAG (Institute of Chartered Accountants Ghana) standards and 
-                professional ethics. We maintain professional indemnity insurance and adhere to all applicable 
-                accounting, tax, and regulatory requirements in Ghana.
+                Tiqbooks operates in accordance with internationally recognised professional accounting standards
+                and professional ethics. We adhere to all applicable accounting, tax, and regulatory requirements
+                in Ghana, including GRA, RGD, and IFRS guidelines.
               </p>
             </div>
 

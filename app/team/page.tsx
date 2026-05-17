@@ -22,7 +22,7 @@ const teamMembers: TeamMember[] = [
     id: 1,
     name: "Nerkke Korsah",
     title: "Founder & Lead Accountant",
-    credentials: ["ICAG Member", "GRA Certified", "RGD Expert"],
+    credentials: ["Ghana Accounting Professional", "GRA Certified", "RGD Expert"],
     bio: "Chartered accountant with over 10 years of experience in financial reporting, tax compliance, and business advisory. Specializes in helping SMEs navigate Ghana's complex tax landscape.",
     expertise: ["Bookkeeping", "Financial Reporting", "Tax Planning", "Advisory Services"],
     email: "nerkke@tiqbooks.com",
@@ -183,8 +183,8 @@ export default function TeamPage() {
                     <CheckCircle className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-navy-900 mb-2">ICAG Certified Members</h3>
-                    <p className="text-gray-600 text-sm">All team members maintain active ICAG membership and continuous professional development.</p>
+                    <h3 className="font-bold text-navy-900 mb-2">Experienced Professionals</h3>
+                    <p className="text-gray-600 text-sm">Our team brings hands-on expertise in GRA compliance, IFRS reporting, and Ghana business regulations.</p>
                   </div>
                 </div>
 
@@ -232,7 +232,7 @@ export default function TeamPage() {
               </div>
               <div className="bg-white p-8 rounded-xl text-center shadow-md">
                 <p className="text-4xl font-bold text-green-600 mb-2">100%</p>
-                <p className="text-gray-600 font-semibold">ICAG Certified</p>
+                <p className="text-gray-600 font-semibold">GRA Compliant</p>
               </div>
               <div className="bg-white p-8 rounded-xl text-center shadow-md">
                 <p className="text-4xl font-bold text-green-600 mb-2">24/7</p>

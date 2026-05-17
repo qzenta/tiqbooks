@@ -25,31 +25,31 @@ const regions = [
 export default function LocationsPage() {
   return (
     <main className="pt-16">
-      {/* Hero Section */}
-      <section className="relative h-[400px] overflow-hidden">
+      {/* Hero Banner */}
+      <section className="relative h-80 md:h-[420px] overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(135deg, #003d22 0%, #006B3F 40%, #CE1126 100%)",
+            backgroundImage: "url('https://images.unsplash.com/photo-1577705998148-6da4f3963bc8?auto=format&fit=crop&w=1920&q=80')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
-        >
-          <div className="absolute inset-0 bg-black/25" />
-        </div>
-        <div className="relative z-10 h-full flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        />
+        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,45,20,0.74)" }} />
+        <div className="relative z-10 h-full flex items-center justify-center text-center px-4">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ textShadow: "2px 2px 8px rgba(0,0,0,0.5)" }}>
               Our Locations Across Ghana
             </h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Professional accounting, tax, and financial services in all 16 regions of Ghana.
-              Find your local office and connect with our team.
             </p>
           </div>
         </div>
       </section>
 
       {/* Locations Grid */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="text-3xl font-bold text-navy-900 mb-2">Service Locations</h2>

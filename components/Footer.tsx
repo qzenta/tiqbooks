@@ -113,7 +113,7 @@ export default function Footer() {
               <span className="text-2xl font-bold text-white">Tiqbooks</span>
             </Link>
             <p className="text-white/70 text-sm mb-4 leading-relaxed">
-              Precision accounting services for Ghana&apos;s growing businesses. ICAG-standard, digital-first.
+              Precision accounting services for Ghana&apos;s growing businesses. Digital-first, compliance-focused.
             </p>
             <div className="flex items-start space-x-2 text-sm text-white/60 mb-5">
               <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-green-400" />
@@ -248,7 +248,7 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="text-xs text-white/50">
-              &copy; {new Date().getFullYear()} Tiqbooks. All rights reserved. Adhering to ICAG standards.
+              &copy; {new Date().getFullYear()} Tiqbooks. All rights reserved. Serving businesses across all 16 regions of Ghana.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/50">
               <Link href="/privacy" className="hover:text-green-400 transition-colors">Privacy Policy</Link>

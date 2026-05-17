@@ -1,132 +1,70 @@
 "use client";
 
-import { useState } from "react";
-import { Lock, Mail, Key } from "lucide-react";
 import Link from "next/link";
+import { Lock, ArrowRight, Mail } from "lucide-react";
 
 export default function PortalPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError("");
-
-    // TODO: Implement Supabase authentication when portal is ready
-    // For now, show coming soon message
-    setTimeout(() => {
-      setIsLoading(false);
-      setError("Portal access is currently being set up. Please contact us for access.");
-    }, 1000);
-  };
-
   return (
-    <main className="pt-16 min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center py-20">
-      <div className="max-w-md w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-lg shadow-xl p-8">
-          {/* Logo/Header */}
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-gray-900 rounded-lg flex items-center justify-center mx-auto mb-4">
+    <main className="pt-16 min-h-screen relative flex items-center justify-center">
+      {/* Full-screen background photo */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: "url('https://images.unsplash.com/photo-1551836022-4c4c79ecde51?auto=format&fit=crop&w=1920&q=80')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      />
+      <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,30,15,0.80)" }} />
+
+      {/* Card */}
+      <div className="relative z-10 w-full max-w-md mx-auto px-4 py-16">
+        <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
+          {/* Green header strip */}
+          <div className="bg-green-700 px-8 py-8 text-center">
+            <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
               <Lock className="w-8 h-8 text-white" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Client Portal</h1>
-            <p className="text-gray-600">
-              Secure access to your financial documents and reports
-            </p>
+            <h1 className="text-2xl font-bold text-white">Client Portal</h1>
+            <p className="text-green-100 text-sm mt-1">Secure access to your financial documents</p>
           </div>
 
-          {/* Coming Soon Notice */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-            <p className="text-sm text-blue-800 text-center">
-              <strong>Coming Soon:</strong> The client portal is currently under development.
-              Contact us for access or updates.
+          {/* Body */}
+          <div className="px-8 py-8 text-center">
+            <div className="w-14 h-14 bg-amber-50 border-2 border-amber-200 rounded-full flex items-center justify-center mx-auto mb-5">
+              <span className="text-2xl">🚧</span>
+            </div>
+            <h2 className="text-xl font-bold text-navy-900 mb-3">Coming Soon</h2>
+            <p className="text-gray-600 text-sm leading-relaxed mb-6">
+              We are putting the finishing touches on your secure client portal — where you will access
+              financial reports, payslips, tax filings, and more at any time.
             </p>
-          </div>
+            <p className="text-gray-600 text-sm mb-8">
+              In the meantime, reach out and we will send you what you need directly.
+            </p>
 
-          {/* Login Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-2"
+            <div className="space-y-3">
+              <Link
+                href="/contact"
+                className="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-500 text-white py-3 px-6 rounded-lg font-semibold transition-colors"
               >
-                Email Address
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700 mb-2"
+                <Mail className="w-4 h-4" />
+                Contact Us
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/"
+                className="block w-full text-center text-gray-500 hover:text-gray-700 text-sm py-2 transition-colors"
               >
-                Password
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Key className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  type="password"
-                  id="password"
-                  name="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent"
-                  placeholder="Enter your password"
-                />
-              </div>
+                ← Back to Home
+              </Link>
             </div>
-
-            {error && (
-              <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 text-sm">
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full bg-gray-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isLoading ? "Signing in..." : "Sign In"}
-            </button>
-          </form>
-
-          {/* Footer Links */}
-          <div className="mt-6 text-center space-y-2">
-            <Link
-              href="/contact"
-              className="text-sm text-gray-600 hover:text-gray-900 block"
-            >
-              Need help? Contact us
-            </Link>
-            <Link
-              href="/"
-              className="text-sm text-gray-600 hover:text-gray-900 block"
-            >
-              Back to Home
-            </Link>
           </div>
         </div>
+
+        <p className="text-center text-white/50 text-xs mt-6">
+          &copy; {new Date().getFullYear()} Tiqbooks &middot; www.tiqbooks.com
+        </p>
       </div>
     </main>
   );

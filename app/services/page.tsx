@@ -15,6 +15,15 @@ export const metadata: Metadata = {
   description: "Comprehensive accounting services including bookkeeping, tax compliance, RGD filings, payroll management, and financial advisory for Ghanaian businesses.",
 };
 
+const serviceImages: Record<string, string> = {
+  "Bookkeeping": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
+  "Financial Reporting": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+  "Company Secretarial & RGD Compliance": "https://images.unsplash.com/photo-1568992688065-536aad8a12f6?auto=format&fit=crop&w=800&q=80",
+  "Tax & Compliance": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
+  "Payroll Management": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80",
+  "Advisory Services": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
+};
+
 const services = [
   {
     title: "Bookkeeping",
@@ -101,32 +110,32 @@ const services = [
 export default function ServicesPage() {
   return (
     <main className="pt-16">
-      {/* Hero Section with Banner */}
-      <section className="relative h-[400px] overflow-hidden">
+      {/* Hero Banner */}
+      <section className="relative h-80 md:h-[420px] overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(135deg, #003d22 0%, #006B3F 50%, #0f766e 100%)",
+            backgroundImage: "url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
-        >
-          <div className="absolute inset-0 bg-black/20" />
-        </div>
-        <div className="relative z-10 h-full flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        />
+        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,45,20,0.74)" }} />
+        <div className="relative z-10 h-full flex items-center justify-center text-center px-4">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ textShadow: "2px 2px 8px rgba(0,0,0,0.5)" }}>
               Our Services
             </h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Comprehensive financial solutions tailored for SMEs and Corporates in Ghana.
-              Adhering to ICAG (Institute of Chartered Accountants Ghana) standards with
-              local expertise and global best practices.
+              GRA compliance, IFRS reporting, payroll, advisory, and more.
             </p>
           </div>
         </div>
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-navy-900 mb-8 text-center">
             Why Choose Us
@@ -148,11 +157,11 @@ export default function ServicesPage() {
               <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
               <div>
                 <h3 className="font-semibold text-navy-900 mb-2">
-                  ICAG Compliant
+                  Professional Standards Applied
                 </h3>
                 <p className="text-gray-600">
-                  All services adhere to Institute of Chartered Accountants Ghana standards
-                  and best practices.
+                  All services follow IFRS guidelines, GRA requirements, and internationally recognised
+                  accounting best practices.
                 </p>
               </div>
             </div>
@@ -227,10 +236,15 @@ export default function ServicesPage() {
                       ))}
                     </ul>
                   </div>
-                  <div className="flex-1 bg-white p-8 rounded-lg shadow-md">
-                    <div className="aspect-video bg-gray-100 rounded-lg flex items-center justify-center">
-                      <IconComponent className="w-24 h-24 text-gray-400" />
-                    </div>
+                  <div className="flex-1 rounded-xl overflow-hidden shadow-lg h-64 md:h-72">
+                    <div
+                      className="w-full h-full"
+                      style={{
+                        backgroundImage: `url('${serviceImages[service.title]}')`,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                      }}
+                    />
                   </div>
                 </div>
               );
@@ -240,7 +254,7 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-navy-900 text-white">
+      <section className="py-20 bg-green-700 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold mb-6">Ready to Get Started?</h2>
           <p className="text-xl text-white/90 mb-8">

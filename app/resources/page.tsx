@@ -10,12 +10,12 @@ const blogPosts = [
     slug: "ghana-exits-imf-programme",
     title: "Ghana Exits the IMF Programme: A Feather in the Cap of the Current Administration",
     excerpt:
-      "After three years of economic reforms, Ghana has successfully exited the IMF Extended Credit Facility programme — a landmark achievement that signals renewed investor confidence and a stronger cedi.",
+      "After three years of economic reforms, Ghana has successfully exited the IMF Extended Credit Facility — a landmark achievement that signals renewed investor confidence and a stronger cedi.",
     category: "Economic News",
     author: "Nerkke Korsah",
     date: "2026-05-17",
     readTime: "7 min read",
-    bg: "linear-gradient(135deg, #006B3F 0%, #003d22 50%, #FCD116 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
     initial: "IMF",
   },
   {
@@ -23,12 +23,12 @@ const blogPosts = [
     slug: "starting-a-business-in-ghana-challenges",
     title: "Why Starting a Business in Ghana Is Challenging — And How TiqBooks Is Changing That",
     excerpt:
-      "From GRA registration to SSNIT compliance, the administrative burden on Ghanaian entrepreneurs is real. Here is how TiqBooks is positioning itself to ease that journey for every SME.",
+      "From GRA registration to SSNIT compliance, the administrative burden on Ghanaian entrepreneurs is real. Here is how TiqBooks is positioning itself to ease that journey.",
     category: "Business Advisory",
     author: "Nerkke Korsah",
     date: "2026-05-17",
     readTime: "9 min read",
-    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 40%, #0a8a5c 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&q=80",
     initial: "SME",
   },
   {
@@ -41,7 +41,7 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-04-28",
     readTime: "8 min read",
-    bg: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 60%, #8b1a2e 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
     initial: "TX",
   },
   {
@@ -54,7 +54,7 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-04-21",
     readTime: "10 min read",
-    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 60%, #0a8a5c 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
     initial: "GR",
   },
   {
@@ -67,7 +67,7 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-04-14",
     readTime: "7 min read",
-    bg: "linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 55%, #006B3F 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1568992688065-536aad8a12f6?auto=format&fit=crop&w=800&q=80",
     initial: "RG",
   },
   {
@@ -80,7 +80,7 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-04-07",
     readTime: "6 min read",
-    bg: "linear-gradient(135deg, #3d2800 0%, #7a5200 55%, #FCD116 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
     initial: "FP",
   },
   {
@@ -93,7 +93,7 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-03-31",
     readTime: "8 min read",
-    bg: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 55%, #3d2800 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=800&q=80",
     initial: "VA",
   },
   {
@@ -106,7 +106,7 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-03-24",
     readTime: "9 min read",
-    bg: "linear-gradient(135deg, #0f4c35 0%, #0f766e 55%, #0a4a6e 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80",
     initial: "PR",
   },
   {
@@ -114,12 +114,12 @@ const blogPosts = [
     slug: "year-end-tax-planning",
     title: "Year-End Tax Planning: Maximize Your Returns",
     excerpt:
-      "Strategic tax planning tactics for Q4 to minimize your tax bill legally. Learn about deductions, timing strategies, and planning for next year.",
+      "Strategic tax planning tactics for Q4 to minimise your tax bill legally. Learn about deductions, timing strategies, and planning for next year.",
     category: "Tax Planning",
     author: "Nerkke Korsah",
     date: "2026-03-17",
     readTime: "7 min read",
-    bg: "linear-gradient(135deg, #6b0f1a 0%, #8b1a2e 40%, #FCD116 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1560472355-536de3962603?auto=format&fit=crop&w=800&q=80",
     initial: "YE",
   },
   {
@@ -132,7 +132,7 @@ const blogPosts = [
     author: "Nerkke Korsah",
     date: "2026-03-10",
     readTime: "8 min read",
-    bg: "linear-gradient(135deg, #0a0f2e 0%, #0f3460 55%, #0f766e 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
     initial: "QB",
   },
 ];
@@ -159,20 +159,21 @@ export default function ResourcesPage() {
 
   return (
     <main className="pt-16">
-      {/* Hero Section */}
-      <section className="relative h-[400px] overflow-hidden">
+      {/* Hero Banner */}
+      <section className="relative h-80 md:h-[420px] overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(135deg, #003d22 0%, #006B3F 40%, #CE1126 100%)",
+            backgroundImage: "url('https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=1920&q=80')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
-        >
-          <div className="absolute inset-0 bg-black/20" />
-        </div>
-        <div className="relative z-10 h-full flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Resources & Insights
+        />
+        <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,45,20,0.76)" }} />
+        <div className="relative z-10 h-full flex items-center justify-center text-center px-4">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ textShadow: "2px 2px 8px rgba(0,0,0,0.5)" }}>
+              Resources &amp; Insights
             </h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Expert articles on accounting, tax compliance, payroll management,
@@ -183,7 +184,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* Blog Posts */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="text-3xl font-bold text-navy-900 mb-2">Latest Articles</h2>
@@ -271,13 +272,15 @@ export default function ResourcesPage() {
                   <Link key={post.id} href={`/resources/${post.slug}`}>
                     <article className="group bg-white rounded-lg overflow-hidden hover:shadow-xl transition-shadow h-full flex flex-col cursor-pointer">
                       <div
-                        className="relative h-48 overflow-hidden flex items-center justify-center group-hover:brightness-110 transition-all"
-                        style={{ background: post.bg }}
+                        className="relative h-48 overflow-hidden group-hover:brightness-110 transition-all"
+                        style={{
+                          backgroundImage: `url(${post.imageUrl})`,
+                          backgroundSize: "cover",
+                          backgroundPosition: "center",
+                        }}
                       >
-                        <div className="text-center text-white select-none">
-                          <div className="text-5xl font-black opacity-20 mb-1">{post.initial}</div>
-                        </div>
-                        <div className="absolute top-4 left-4 bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-semibold">
+                        <div className="absolute inset-0 bg-black/45" />
+                        <div className="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs font-semibold z-10">
                           {post.category}
                         </div>
                       </div>

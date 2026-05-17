@@ -31,7 +31,7 @@ export default function PrivacyPage() {
                 Tiqbooks (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy and personal data. 
                 This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our accounting 
                 and financial services. We operate in compliance with the Ghana Data Protection Act, 2012 (Act 843) and adhere to 
-                ICAG (Institute of Chartered Accountants Ghana) standards.
+                applicable professional accounting and data protection standards.
               </p>
             </div>
 
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
               <p>
                 We retain your personal data for as long as necessary to provide our services and comply with legal obligations, 
                 including tax and accounting record retention requirements. Financial records are typically retained for a minimum 
-                of 7 years as required by Ghanaian law and ICAG standards.
+                of 7 years as required by Ghanaian law and professional accounting standards.
               </p>
             </div>
 

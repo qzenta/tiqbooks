@@ -9,439 +9,194 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [locationsOpen, setLocationsOpen] = useState(false);
 
+  const close = () => {
+    setIsOpen(false);
+    setServicesOpen(false);
+    setLocationsOpen(false);
+  };
+
   return (
-    <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-sm shadow-sm z-50 border-b border-gray-100">
+    <nav className="fixed top-0 w-full bg-white shadow-sm z-50 border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center space-x-2" onClick={close}>
             <span className="text-2xl font-bold text-navy-900">Tiqbooks</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link
-              href="/"
-              className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
-            >
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+            <Link href="/" className="text-gray-700 hover:text-green-600 transition-colors font-medium text-sm lg:text-base">
               Home
             </Link>
-            <Link
-              href="/about"
-              className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
-            >
+            <Link href="/about" className="text-gray-700 hover:text-green-600 transition-colors font-medium text-sm lg:text-base">
               About
             </Link>
+
+            {/* Services dropdown */}
             <div className="relative group">
-              <button className="flex items-center space-x-1 text-gray-700 hover:text-navy-900 transition-colors font-medium">
+              <button className="flex items-center space-x-1 text-gray-700 hover:text-green-600 transition-colors font-medium text-sm lg:text-base">
                 <span>Services</span>
-                <ChevronDown size={16} className="group-hover:rotate-180 transition-transform" />
+                <ChevronDown size={14} className="group-hover:rotate-180 transition-transform" />
               </button>
-              <div className="absolute left-0 mt-0 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
-                <Link
-                  href="/services/tax-compliance"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Tax Compliance
-                </Link>
-                <Link
-                  href="/services/payroll-management"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Payroll Management
-                </Link>
-                <Link
-                  href="/services/bookkeeping"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Bookkeeping
-                </Link>
-                <Link
-                  href="/services/advisory"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Business Advisory
-                </Link>
-                <Link
-                  href="/services/financial-reporting"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Financial Reporting
-                </Link>
-                <Link
-                  href="/services/company-secretarial"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Company Secretarial
-                </Link>
+              <div className="absolute left-0 top-full mt-1 w-56 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50 border border-gray-100">
+                {[
+                  { label: "Tax Compliance", href: "/services/tax-compliance" },
+                  { label: "Payroll Management", href: "/services/payroll-management" },
+                  { label: "Bookkeeping", href: "/services/bookkeeping" },
+                  { label: "Business Advisory", href: "/services/advisory" },
+                  { label: "Financial Reporting", href: "/services/financial-reporting" },
+                  { label: "Company Secretarial", href: "/services/company-secretarial" },
+                ].map((item) => (
+                  <Link key={item.href} href={item.href}
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-700 transition-colors">
+                    {item.label}
+                  </Link>
+                ))}
               </div>
             </div>
+
+            {/* Locations dropdown */}
             <div className="relative group">
-              <button className="flex items-center space-x-1 text-gray-700 hover:text-navy-900 transition-colors font-medium">
+              <button className="flex items-center space-x-1 text-gray-700 hover:text-green-600 transition-colors font-medium text-sm lg:text-base">
                 <span>Locations</span>
-                <ChevronDown size={16} className="group-hover:rotate-180 transition-transform" />
+                <ChevronDown size={14} className="group-hover:rotate-180 transition-transform" />
               </button>
-              <div className="absolute left-0 mt-0 w-56 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50 max-h-96 overflow-y-auto">
-                <Link
-                  href="/locations"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors font-semibold border-b border-gray-100"
-                >
+              <div className="absolute left-0 top-full mt-1 w-52 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50 max-h-80 overflow-y-auto border border-gray-100">
+                <Link href="/locations" className="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-700 transition-colors font-semibold border-b border-gray-100">
                   All Regions
                 </Link>
-                <Link
-                  href="/locations/greater-accra"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Greater Accra
-                </Link>
-                <Link
-                  href="/locations/ashanti"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Ashanti
-                </Link>
-                <Link
-                  href="/locations/central"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Central
-                </Link>
-                <Link
-                  href="/locations/eastern"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Eastern
-                </Link>
-                <Link
-                  href="/locations/western"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Western
-                </Link>
-                <Link
-                  href="/locations/volta"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Volta
-                </Link>
-                <Link
-                  href="/locations/northern"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Northern
-                </Link>
-                <Link
-                  href="/locations/upper-east"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Upper East
-                </Link>
-                <Link
-                  href="/locations/upper-west"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Upper West
-                </Link>
-                <Link
-                  href="/locations/bono"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Bono
-                </Link>
-                <Link
-                  href="/locations/bono-east"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Bono East
-                </Link>
-                <Link
-                  href="/locations/oti"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Oti
-                </Link>
-                <Link
-                  href="/locations/savanna"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Savanna
-                </Link>
-                <Link
-                  href="/locations/north-east"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  North East
-                </Link>
-                <Link
-                  href="/locations/ahafo"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Ahafo
-                </Link>
-                <Link
-                  href="/locations/western-north"
-                  className="block px-4 py-2 text-gray-700 hover:bg-green-50 hover:text-navy-900 transition-colors"
-                >
-                  Western North
-                </Link>
+                {[
+                  ["Greater Accra", "greater-accra"], ["Ashanti", "ashanti"], ["Central", "central"],
+                  ["Eastern", "eastern"], ["Western", "western"], ["Volta", "volta"],
+                  ["Northern", "northern"], ["Upper East", "upper-east"], ["Upper West", "upper-west"],
+                  ["Bono", "bono"], ["Bono East", "bono-east"], ["Oti", "oti"],
+                  ["Savanna", "savanna"], ["North East", "north-east"], ["Ahafo", "ahafo"],
+                  ["Western North", "western-north"],
+                ].map(([label, slug]) => (
+                  <Link key={slug} href={`/locations/${slug}`}
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-green-50 hover:text-green-700 transition-colors">
+                    {label}
+                  </Link>
+                ))}
               </div>
             </div>
-            <Link
-              href="/resources"
-              className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
-            >
+
+            <Link href="/resources" className="text-gray-700 hover:text-green-600 transition-colors font-medium text-sm lg:text-base">
               Resources
             </Link>
-            <Link
-              href="/contact"
-              className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
-            >
+            <Link href="/contact" className="text-gray-700 hover:text-green-600 transition-colors font-medium text-sm lg:text-base">
               Contact
             </Link>
-            <Link
-              href="/portal"
-              className="bg-white text-navy-900 px-4 py-2 rounded-md border-2 border-navy-900 hover:bg-navy-900 hover:text-white transition-all font-semibold min-h-[44px] min-w-[120px] flex items-center justify-center"
-            >
+            <Link href="/portal"
+              className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-500 transition-all font-semibold text-sm min-h-[40px] flex items-center justify-center">
               Client Portal
             </Link>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2"
+            className="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100 transition-colors"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
+      </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden pb-4">
-            <div className="flex flex-col space-y-4 pt-4">
-              <Link
-                href="/"
-                className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
-                onClick={() => setIsOpen(false)}
-              >
-                Home
-              </Link>
-              <Link
-                href="/about"
-                className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
-                onClick={() => setIsOpen(false)}
-              >
-                About
-              </Link>
+      {/* Mobile Menu — absolute overlay panel */}
+      {isOpen && (
+        <div className="md:hidden absolute top-16 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl z-50 max-h-[80vh] overflow-y-auto">
+          <div className="px-4 py-4 space-y-1">
+            <Link href="/" onClick={close}
+              className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-green-50 hover:text-green-700 font-medium transition-colors">
+              Home
+            </Link>
+            <Link href="/about" onClick={close}
+              className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-green-50 hover:text-green-700 font-medium transition-colors">
+              About
+            </Link>
+
+            {/* Services accordion */}
+            <div>
               <button
                 onClick={() => setServicesOpen(!servicesOpen)}
-                className="flex items-center space-x-1 text-gray-700 hover:text-navy-900 transition-colors font-medium w-full"
+                className="w-full flex items-center justify-between px-3 py-3 rounded-lg text-gray-700 hover:bg-green-50 font-medium transition-colors"
               >
                 <span>Services</span>
-                <ChevronDown size={16} className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown size={16} className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
               </button>
               {servicesOpen && (
-                <div className="pl-4 mt-2 space-y-2 border-l-2 border-gray-200">
-                  <Link
-                    href="/services/tax-compliance"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Tax Compliance
-                  </Link>
-                  <Link
-                    href="/services/payroll-management"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Payroll Management
-                  </Link>
-                  <Link
-                    href="/services/bookkeeping"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Bookkeeping
-                  </Link>
-                  <Link
-                    href="/services/advisory"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Business Advisory
-                  </Link>
-                  <Link
-                    href="/services/financial-reporting"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Financial Reporting
-                  </Link>
-                  <Link
-                    href="/services/company-secretarial"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Company Secretarial
-                  </Link>
+                <div className="ml-4 mt-1 space-y-1 border-l-2 border-green-200 pl-3">
+                  {[
+                    ["Tax Compliance", "/services/tax-compliance"],
+                    ["Payroll Management", "/services/payroll-management"],
+                    ["Bookkeeping", "/services/bookkeeping"],
+                    ["Business Advisory", "/services/advisory"],
+                    ["Financial Reporting", "/services/financial-reporting"],
+                    ["Company Secretarial", "/services/company-secretarial"],
+                  ].map(([label, href]) => (
+                    <Link key={href} href={href} onClick={close}
+                      className="block py-2 text-sm text-gray-600 hover:text-green-700 transition-colors">
+                      {label}
+                    </Link>
+                  ))}
                 </div>
               )}
+            </div>
+
+            {/* Locations accordion */}
+            <div>
               <button
                 onClick={() => setLocationsOpen(!locationsOpen)}
-                className="flex items-center space-x-1 text-gray-700 hover:text-navy-900 transition-colors font-medium w-full"
+                className="w-full flex items-center justify-between px-3 py-3 rounded-lg text-gray-700 hover:bg-green-50 font-medium transition-colors"
               >
                 <span>Locations</span>
-                <ChevronDown size={16} className={`transition-transform ${locationsOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown size={16} className={`transition-transform ${locationsOpen ? "rotate-180" : ""}`} />
               </button>
               {locationsOpen && (
-                <div className="pl-4 mt-2 space-y-2 border-l-2 border-gray-200">
-                  <Link
-                    href="/locations"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm font-semibold"
-                    onClick={() => setIsOpen(false)}
-                  >
+                <div className="ml-4 mt-1 space-y-1 border-l-2 border-green-200 pl-3">
+                  <Link href="/locations" onClick={close}
+                    className="block py-2 text-sm font-semibold text-gray-700 hover:text-green-700 transition-colors">
                     All Regions
                   </Link>
-                  <Link
-                    href="/locations/greater-accra"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Greater Accra
-                  </Link>
-                  <Link
-                    href="/locations/ashanti"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Ashanti
-                  </Link>
-                  <Link
-                    href="/locations/central"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Central
-                  </Link>
-                  <Link
-                    href="/locations/eastern"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Eastern
-                  </Link>
-                  <Link
-                    href="/locations/western"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Western
-                  </Link>
-                  <Link
-                    href="/locations/volta"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Volta
-                  </Link>
-                  <Link
-                    href="/locations/northern"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Northern
-                  </Link>
-                  <Link
-                    href="/locations/upper-east"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Upper East
-                  </Link>
-                  <Link
-                    href="/locations/upper-west"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Upper West
-                  </Link>
-                  <Link
-                    href="/locations/bono"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Bono
-                  </Link>
-                  <Link
-                    href="/locations/bono-east"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Bono East
-                  </Link>
-                  <Link
-                    href="/locations/oti"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Oti
-                  </Link>
-                  <Link
-                    href="/locations/savanna"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Savanna
-                  </Link>
-                  <Link
-                    href="/locations/north-east"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    North East
-                  </Link>
-                  <Link
-                    href="/locations/ahafo"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Ahafo
-                  </Link>
-                  <Link
-                    href="/locations/western-north"
-                    className="block text-gray-600 hover:text-navy-900 transition-colors text-sm"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Western North
-                  </Link>
+                  {[
+                    ["Greater Accra", "greater-accra"], ["Ashanti", "ashanti"], ["Central", "central"],
+                    ["Eastern", "eastern"], ["Western", "western"], ["Volta", "volta"],
+                    ["Northern", "northern"], ["Upper East", "upper-east"], ["Upper West", "upper-west"],
+                    ["Bono", "bono"], ["Bono East", "bono-east"], ["Oti", "oti"],
+                    ["Savanna", "savanna"], ["North East", "north-east"], ["Ahafo", "ahafo"],
+                    ["Western North", "western-north"],
+                  ].map(([label, slug]) => (
+                    <Link key={slug} href={`/locations/${slug}`} onClick={close}
+                      className="block py-2 text-sm text-gray-600 hover:text-green-700 transition-colors">
+                      {label}
+                    </Link>
+                  ))}
                 </div>
               )}
-              <Link
-                href="/resources"
-                className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
-                onClick={() => setIsOpen(false)}
-              >
-                Resources
-              </Link>
-              <Link
-                href="/contact"
-                className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
-                onClick={() => setIsOpen(false)}
-              >
-                Contact
-              </Link>
-              <Link
-                href="/portal"
-                className="bg-white text-navy-900 px-4 py-2 rounded-md border-2 border-navy-900 hover:bg-navy-900 hover:text-white transition-all text-center font-semibold min-h-[44px] flex items-center justify-center"
-                onClick={() => setIsOpen(false)}
-              >
+            </div>
+
+            <Link href="/resources" onClick={close}
+              className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-green-50 hover:text-green-700 font-medium transition-colors">
+              Resources
+            </Link>
+            <Link href="/contact" onClick={close}
+              className="block px-3 py-3 rounded-lg text-gray-700 hover:bg-green-50 hover:text-green-700 font-medium transition-colors">
+              Contact
+            </Link>
+
+            <div className="pt-2 pb-1">
+              <Link href="/portal" onClick={close}
+                className="block w-full text-center bg-green-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-green-500 transition-colors">
                 Client Portal
               </Link>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </nav>
   );
 }
