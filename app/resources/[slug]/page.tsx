@@ -17,6 +17,184 @@ interface BlogPost {
 }
 
 const blogPosts: { [key: string]: BlogPost } = {
+  "ghana-exits-imf-programme": {
+    id: 9,
+    slug: "ghana-exits-imf-programme",
+    title: "Ghana Exits the IMF Programme: A Feather in the Cap of the Current Administration",
+    excerpt:
+      "After three years of economic reforms, Ghana has successfully exited the IMF Extended Credit Facility programme — a landmark achievement that signals renewed investor confidence and a stronger cedi.",
+    category: "Economic News",
+    author: "Nerkke Korsah",
+    date: "2026-05-17",
+    readTime: "7 min read",
+    bg: "linear-gradient(135deg, #006B3F 0%, #003d22 50%, #FCD116 100%)",
+    initial: "IMF",
+    content: `Ghana has done it. After three gruelling years under the International Monetary Fund's Extended Credit Facility (ECF) programme, the country has successfully completed its obligations and formally exited — a milestone that carries enormous significance for the nation's economy, its businesses, and every hardworking Ghanaian entrepreneur.
+
+## A Journey Worth Remembering
+
+Ghana entered the IMF programme in May 2023, a period characterised by a severe fiscal crisis, a sharply depreciating cedi, runaway inflation, and a sovereign debt default that rattled investors across the continent. The programme came with strict conditions: domestic debt restructuring, expenditure discipline, revenue mobilisation reforms, and a commitment to fiscal consolidation that required painful but necessary trade-offs.
+
+The government of President John Mahama, which inherited a fragile economy and a population weary of austerity, navigated these conditions with notable resolve. Key milestones achieved include:
+
+- Successful completion of Ghana's domestic debt exchange programme (DDEP)
+- External debt restructuring with bilateral creditors under the G20 Common Framework
+- Inflation declining from a peak of over 54% to single-digit projections
+- Fiscal deficit narrowing toward the IMF's agreed targets
+- A gradual stabilisation of the Ghana cedi against major trading currencies
+
+## What the Exit Means for Ghana
+
+The end of the IMF programme is not merely symbolic. It has concrete, measurable implications for the country and its business community.
+
+### Restored Investor Confidence
+
+Ghana's ability to meet IMF benchmarks sends a clear signal to foreign investors: the country is fiscally responsible and capable of honouring its commitments. This is expected to lower the country's risk premium, making it cheaper for the government — and eventually private businesses — to borrow.
+
+### Cedi Stability
+
+One of the most visible benefits for businesses will be exchange rate stability. A more predictable cedi reduces the cost of imported raw materials, eases currency hedging expenses, and allows business owners to plan with greater confidence.
+
+### Lower Interest Rates on the Horizon
+
+With inflation under control and the IMF seal of approval in place, the Bank of Ghana is better positioned to gradually ease its monetary policy rate. Lower base rates translate directly into cheaper business loans and overdraft facilities — welcome news for SMEs that have been squeezed by borrowing costs exceeding 30% per annum.
+
+### Access to International Capital Markets
+
+Ghana's successful programme exit reopens the door to Eurobond issuance and international capital market access at more favourable rates. This channels investment into infrastructure, energy, and public services — all of which create a better operating environment for businesses.
+
+## What It Means for Businesses Specifically
+
+For business owners and accountants, the macroeconomic improvement translates into several practical opportunities:
+
+1. **Improved cash flow planning** — With a more stable cedi, businesses with foreign currency exposure can forecast costs with greater accuracy
+2. **Lower cost of credit** — As the Bank of Ghana responds to improved conditions, lending rates should soften over the next 12–18 months
+3. **Stronger consumer spending** — Disinflation restores purchasing power, supporting revenue growth for consumer-facing businesses
+4. **Government payment cycles** — Improved fiscal discipline should reduce delays in government payments to contractors and suppliers
+5. **Regulatory simplification** — Part of the IMF reform agenda included tax administration improvements at GRA, which should benefit compliant businesses
+
+## The Role of Prudent Financial Management
+
+Ghana's exit from the IMF programme is a reminder that disciplined financial management — whether at the national or business level — pays dividends. The same principles that guided Ghana's recovery apply directly to how small and medium enterprises should manage their own finances:
+
+- Maintain accurate, up-to-date records at all times
+- Separate business and personal expenditure
+- Plan cash flows at least 90 days ahead
+- Meet tax and regulatory obligations consistently — GRA compliance is non-negotiable
+- Invest in professional accounting support before a crisis forces it
+
+## Looking Ahead
+
+The exit from the IMF programme marks the end of a chapter, not the finish line. Ghana must now sustain the gains made — growing its tax base, investing in productive sectors, and reducing dependence on commodity exports. For businesses, this period of relative stability is an opportunity to consolidate, invest in systems, and position for the growth that a recovering economy promises.
+
+At TiqBooks, we believe that every Ghanaian business deserves the accounting support it needs to thrive in a stronger economy. Whether it is maintaining GRA compliance, preparing IFRS-compliant financial statements, or managing your payroll accurately — the foundations you build today will determine how much you benefit from Ghana's economic recovery tomorrow.`,
+  },
+  "starting-a-business-in-ghana-challenges": {
+    id: 10,
+    slug: "starting-a-business-in-ghana-challenges",
+    title: "Why Starting a Business in Ghana Is Challenging — And How TiqBooks Is Changing That",
+    excerpt:
+      "From GRA registration to SSNIT compliance, the administrative burden on Ghanaian entrepreneurs is real. Here is how TiqBooks is positioning itself to ease that journey for every SME.",
+    category: "Business Advisory",
+    author: "Nerkke Korsah",
+    date: "2026-05-17",
+    readTime: "9 min read",
+    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 40%, #0a8a5c 100%)",
+    initial: "SME",
+    content: `Ghana ranks among Africa's most resilient economies, with a young population full of entrepreneurial energy. Yet anyone who has tried to set up a legitimate business here will tell you the same thing: the process is harder than it needs to be. High compliance costs, fragmented regulations, and the scarcity of affordable professional accounting support have long been barriers that keep promising ventures informal or, worse, shut them down entirely.
+
+At TiqBooks, we were built specifically to address this problem. Here is an honest look at the challenges facing Ghanaian entrepreneurs — and what we are doing to help.
+
+## Challenge 1: The Registration Maze
+
+Setting up a company in Ghana requires navigating multiple institutions, each with its own forms, queues, and timelines.
+
+### RGD Registration (Registrar General's Department)
+- Name reservation, company incorporation, and certificate of incorporation
+- Filing time can stretch from one week to several months depending on the volume and accuracy of submission
+- Errors in forms result in rejections and restarts
+
+### GRA (Ghana Revenue Authority)
+- Tax Identification Number (TIN) registration for the business and all directors
+- VAT registration if turnover exceeds ₵100,000
+- Separate registration for PAYE and withholding tax obligations
+
+### SSNIT (Social Security and National Insurance Trust)
+- Employer registration is mandatory once you hire staff
+- Monthly contribution remittances must be tracked separately from PAYE
+
+### District Assembly
+- Operating permits and business operating licences vary by district and business type
+- Costs and processing times differ significantly across Greater Accra, Ashanti, and other regions
+
+The average entrepreneur, without professional help, can spend months going back and forth between these institutions — time that should be spent building the business.
+
+## Challenge 2: Compliance Costs Are High
+
+Once registered, maintaining compliance is an ongoing financial burden:
+
+- **PAYE** must be filed and remitted by the 10th of every month
+- **VAT returns** are due monthly or quarterly depending on registration
+- **SSNIT contributions** are due by the 10th of the following month
+- **RGD Annual Returns** must be filed within four months of year-end
+- **Corporate Income Tax** returns are due within four months of the financial year-end
+
+Missing any of these deadlines attracts penalties and interest. For a startup that is already cash-tight, a ₵500 penalty for late filing — let alone 12% annual interest on underpaid tax — can be devastating.
+
+Yet traditional accounting firms typically charge between ₵3,000 and ₵15,000 per year for basic compliance support — a price point that many micro and small enterprises simply cannot afford.
+
+## Challenge 3: Access to Professional Accounting Is Limited
+
+Most chartered accounting firms in Ghana are concentrated in Accra and Kumasi, and their pricing reflects the cost structures of serving large corporates. The SME owner in Koforidua, Tamale, or Takoradi who needs help with a VAT return does not have easy, affordable access to the expertise they need.
+
+Meanwhile, informal bookkeepers — though sometimes cheaper — often lack the knowledge of current GRA regulations, IFRS standards, or the nuances of Act 992 company secretarial obligations. The result: businesses accumulate compliance backlogs, attract audits, and pay penalties that could have been avoided.
+
+## Challenge 4: Technology Adoption Remains Low
+
+Many Ghanaian SMEs still manage their finances in physical ledgers or basic spreadsheets. While cloud-based accounting software like QuickBooks and Sage exists, adoption is low because:
+
+- Upfront subscription costs feel significant to early-stage businesses
+- Training and onboarding are not readily available
+- Software is often not configured for Ghana-specific tax rates, SSNIT, and PAYE tables
+
+The result is that many businesses cannot produce reliable financial statements — which then limits their ability to access bank credit, attract investors, or tender for government contracts.
+
+## How TiqBooks Is Changing This
+
+TiqBooks was founded with a simple thesis: every Ghanaian business deserves professional accounting at a price it can afford. Here is how we are delivering on that promise.
+
+### 1. Affordable, Tiered Pricing
+
+Our services start at ₵1,500 per month — a fraction of what traditional firms charge — and scale with the complexity of your business. You pay for exactly what you need, with no hidden costs.
+
+### 2. Digital-First Delivery
+
+We serve clients across all 16 regions of Ghana remotely, using cloud-based tools. You do not need to be in Accra to get Accra-quality accounting support. Whether you are a boutique owner in Cape Coast or a logistics company in Tema, TiqBooks reaches you.
+
+### 3. Ghana-Specific Expertise
+
+Our team is trained on GRA regulations, SSNIT requirements, RGD obligations, and ICAG standards. We are not adapting a generic African accounting service — we are built specifically for the Ghanaian tax environment, with current knowledge of PAYE thresholds, VAT rules, and corporate compliance deadlines.
+
+### 4. QuickBooks, Sage & Draftworx Integration
+
+We set up and manage your accounting software for you, configured with the correct Ghana tax rates and reporting formats. Your books are always current, and your financial statements are always IFRS-compliant and audit-ready.
+
+### 5. Proactive Compliance Management
+
+TiqBooks does not wait for you to ask. We track your filing deadlines, prepare your returns, and remind you of upcoming obligations before they become penalties. Think of us as your in-house compliance team, at a fraction of the cost.
+
+### 6. A Path to Growth
+
+Beyond compliance, we help you read your numbers — understanding cash flow trends, profitability by product line, and where your business is heading. We prepare the financial statements that banks and investors want to see, helping you access the credit and capital your business deserves.
+
+## The Road Ahead
+
+Ghana's business environment is improving. The GRA's e-filing platform, the Registrar General's digital reforms, and Ghana's improving macroeconomic environment are all moving in the right direction. But for Ghanaian entrepreneurs to fully benefit from these improvements, they need reliable accounting and compliance support that is accessible, affordable, and built for their reality.
+
+That is TiqBooks. We are not just an accounting firm — we are a partner in Ghana's entrepreneurial journey. If you are starting a business, struggling with compliance, or simply want to know what your numbers mean, we are here.
+
+Get in touch today and let us take the financial complexity off your plate — so you can focus on growing your business.`,
+  },
   "ghana-tax-updates-2026": {
     id: 1,
     slug: "ghana-tax-updates-2026",

@@ -187,6 +187,12 @@ export default function Navbar() {
               </div>
             </div>
             <Link
+              href="/resources"
+              className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
+            >
+              Resources
+            </Link>
+            <Link
               href="/contact"
               className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
             >
@@ -411,6 +417,13 @@ export default function Navbar() {
                   </Link>
                 </div>
               )}
+              <Link
+                href="/resources"
+                className="text-gray-700 hover:text-navy-900 transition-colors font-medium"
+                onClick={() => setIsOpen(false)}
+              >
+                Resources
+              </Link>
               <Link
                 href="/contact"
                 className="text-gray-700 hover:text-navy-900 transition-colors font-medium"

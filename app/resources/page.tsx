@@ -6,6 +6,32 @@ import { Clock, User, ArrowRight, Search, X } from "lucide-react";
 
 const blogPosts = [
   {
+    id: 9,
+    slug: "ghana-exits-imf-programme",
+    title: "Ghana Exits the IMF Programme: A Feather in the Cap of the Current Administration",
+    excerpt:
+      "After three years of economic reforms, Ghana has successfully exited the IMF Extended Credit Facility programme — a landmark achievement that signals renewed investor confidence and a stronger cedi.",
+    category: "Economic News",
+    author: "Nerkke Korsah",
+    date: "2026-05-17",
+    readTime: "7 min read",
+    bg: "linear-gradient(135deg, #006B3F 0%, #003d22 50%, #FCD116 100%)",
+    initial: "IMF",
+  },
+  {
+    id: 10,
+    slug: "starting-a-business-in-ghana-challenges",
+    title: "Why Starting a Business in Ghana Is Challenging — And How TiqBooks Is Changing That",
+    excerpt:
+      "From GRA registration to SSNIT compliance, the administrative burden on Ghanaian entrepreneurs is real. Here is how TiqBooks is positioning itself to ease that journey for every SME.",
+    category: "Business Advisory",
+    author: "Nerkke Korsah",
+    date: "2026-05-17",
+    readTime: "9 min read",
+    bg: "linear-gradient(135deg, #003d22 0%, #006B3F 40%, #0a8a5c 100%)",
+    initial: "SME",
+  },
+  {
     id: 1,
     slug: "ghana-tax-updates-2026",
     title: "Ghana Tax Updates for 2026: What SMEs Need to Know",

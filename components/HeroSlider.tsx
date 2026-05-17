@@ -19,30 +19,30 @@ const slides = [
     title: "Precision Bookkeeping & Payroll",
     subtitle: "QuickBooks & Sage Expertise",
     description: "Expert bookkeeping and payroll management services powered by QuickBooks and Sage. Accurate financial records for Ghanaian businesses.",
-    gradient: "linear-gradient(135deg, #003d22 0%, #006B3F 55%, #0a8a5c 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1920&q=80",
+    overlayColor: "rgba(0, 45, 20, 0.72)",
+    fallbackGradient: "linear-gradient(135deg, #003d22 0%, #006B3F 55%, #0a8a5c 100%)",
     alignment: "left",
-    overlay: "bg-gradient-to-r from-black/40 to-transparent",
-    hasDarkBackground: true,
   },
   {
     id: 2,
     title: "Draftworx Financials & IFRS Compliance",
     subtitle: "Professional Financial Reporting",
     description: "IFRS-compliant financial statements and comprehensive reporting using Draftworx. Trusted by leading businesses in Ghana.",
-    gradient: "linear-gradient(135deg, #0a0f2e 0%, #0f3460 50%, #0f766e 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=80",
+    overlayColor: "rgba(5, 10, 35, 0.72)",
+    fallbackGradient: "linear-gradient(135deg, #0a0f2e 0%, #0f3460 50%, #0f766e 100%)",
     alignment: "right",
-    overlay: "bg-gradient-to-l from-black/40 to-transparent",
-    hasDarkBackground: true,
   },
   {
     id: 3,
     title: "RGD Secretarial & GRA Tax Advisory",
     subtitle: "Complete Compliance Solutions",
     description: "Complete RGD compliance and GRA tax advisory services. Act 992 compliance, Annual Returns, and tax filing expertise.",
-    gradient: "linear-gradient(135deg, #6b0f1a 0%, #CE1126 55%, #8b1a2e 100%)",
+    imageUrl: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80",
+    overlayColor: "rgba(0, 40, 15, 0.72)",
+    fallbackGradient: "linear-gradient(135deg, #003d22 0%, #006B3F 55%, #0a8a5c 100%)",
     alignment: "center",
-    overlay: "bg-black/30",
-    hasDarkBackground: true,
   },
 ];
 
@@ -104,20 +104,28 @@ export default function HeroSlider() {
             <CarouselItem key={slide.id} className="h-full">
               <div
                 className="relative h-full w-full"
-                style={{ background: slide.gradient }}
+                style={{
+                  backgroundImage: `url(${slide.imageUrl})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundColor: "#003d22",
+                }}
               >
-                {/* Full Slide Overlay */}
-                <div className={`absolute inset-0 ${slide.overlay}`} />
-                
+                {/* Semi-transparent brand-color overlay */}
+                <div
+                  className="absolute inset-0"
+                  style={{ backgroundColor: slide.overlayColor }}
+                />
+
                 {/* Content */}
                 <div className={`relative z-10 h-full flex items-center ${
-                  slide.alignment === "left" ? "justify-start" : 
-                  slide.alignment === "right" ? "justify-end" : 
+                  slide.alignment === "left" ? "justify-start" :
+                  slide.alignment === "right" ? "justify-end" :
                   "justify-center"
                 }`}>
                   <div className={`w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${
-                    slide.alignment === "left" ? "text-left" : 
-                    slide.alignment === "right" ? "text-right" : 
+                    slide.alignment === "left" ? "text-left" :
+                    slide.alignment === "right" ? "text-right" :
                     "text-center"
                   }`}>
                     <motion.div
@@ -126,41 +134,41 @@ export default function HeroSlider() {
                       transition={{ duration: 0.6 }}
                       key={slide.id}
                       className={`max-w-xl relative ${
-                        slide.alignment === "left" ? "ml-0" : 
-                        slide.alignment === "right" ? "ml-auto" : 
+                        slide.alignment === "left" ? "ml-0" :
+                        slide.alignment === "right" ? "ml-auto" :
                         "mx-auto"
                       }`}
                     >
-                      {/* Text Scrim Overlay */}
-                      <div className={`absolute inset-0 rounded-lg -z-10 ${
-                        slide.hasDarkBackground 
-                          ? "bg-black/40" 
-                          : "bg-gradient-to-b from-white/80 to-transparent"
-                      }`} />
-                      
                       <div className="relative p-6">
-                        <h1 className={`text-3xl md:text-4xl font-bold mb-3 leading-tight ${
-                          slide.hasDarkBackground ? "text-white" : "text-navy-900"
-                        }`} style={{ textShadow: slide.hasDarkBackground ? "2px 2px 4px rgba(0,0,0,0.5)" : "none" }}>
+                        <h1
+                          className="text-3xl md:text-5xl font-bold mb-3 leading-tight text-white"
+                          style={{ textShadow: "2px 2px 8px rgba(0,0,0,0.6)" }}
+                        >
                           {slide.title}
                         </h1>
                         {slide.subtitle && (
-                          <p className={`text-lg leading-relaxed mb-3 font-medium ${
-                            slide.hasDarkBackground ? "text-white/90" : "text-navy-800"
-                          }`} style={{ textShadow: slide.hasDarkBackground ? "1px 1px 2px rgba(0,0,0,0.3)" : "none" }}>
+                          <p
+                            className="text-lg leading-relaxed mb-3 font-semibold text-green-300"
+                            style={{ textShadow: "1px 1px 4px rgba(0,0,0,0.4)" }}
+                          >
                             {slide.subtitle}
                           </p>
                         )}
-                        <p className={`text-base mb-6 ${
-                          slide.hasDarkBackground ? "text-white/90" : "text-gray-700"
-                        }`} style={{ textShadow: slide.hasDarkBackground ? "1px 1px 2px rgba(0,0,0,0.3)" : "none" }}>
+                        <p
+                          className="text-base mb-6 text-white/90"
+                          style={{ textShadow: "1px 1px 4px rgba(0,0,0,0.4)" }}
+                        >
                           {slide.description}
                         </p>
-                        <div className={slide.alignment === "right" ? "flex justify-end" : slide.alignment === "left" ? "flex justify-start" : "flex justify-center"}>
+                        <div className={
+                          slide.alignment === "right" ? "flex justify-end" :
+                          slide.alignment === "left" ? "flex justify-start" :
+                          "flex justify-center"
+                        }>
                           <Link href="/contact">
                             <Button
                               size="lg"
-                              className="bg-white text-navy-900 hover:bg-white/90 text-base px-6 py-4 h-auto font-semibold shadow-xl hover:shadow-2xl transition-all min-h-[44px] min-w-[140px]"
+                              className="bg-green-600 text-white hover:bg-green-500 text-base px-6 py-4 h-auto font-semibold shadow-xl hover:shadow-2xl transition-all min-h-[44px] min-w-[140px] border-2 border-white/30"
                             >
                               Get Started
                             </Button>
