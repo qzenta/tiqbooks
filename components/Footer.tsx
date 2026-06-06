@@ -251,6 +251,8 @@ export default function Footer() {
               &copy; {new Date().getFullYear()} Tiqbooks. All rights reserved. Serving businesses across all 16 regions of Ghana.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/50">
+              <a href="https://qzenta.com" target="_blank" rel="noopener noreferrer" className="hover:text-white/70 transition-colors">Powered by Qzenta</a>
+              <span className="text-white/20">|</span>
               <Link href="/privacy" className="hover:text-green-400 transition-colors">Privacy Policy</Link>
               <span className="text-white/20">|</span>
               <Link href="/terms" className="hover:text-green-400 transition-colors">Terms of Service</Link>
